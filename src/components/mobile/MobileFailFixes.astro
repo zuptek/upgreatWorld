@@ -1,0 +1,151 @@
+---
+// Mobile-only filterable Mistake -> UpGreat Fix cards (replaces wide horizontal table on mobile)
+const items = [
+  {
+    channel: 'ATL',
+    mistake: 'National TV for a product sold in three states',
+    fix: 'Plan by where buyers live, state by state, language by language',
+  },
+  {
+    channel: 'ATL',
+    mistake: 'Hoardings picked by price, not by route',
+    fix: 'Map the routes your customers take, then pick sites on them',
+  },
+  {
+    channel: 'ATL',
+    mistake: 'One burst, then silence',
+    fix: 'Frequency over weeks, because recall drops fast',
+  },
+  {
+    channel: 'BTL',
+    mistake: 'Promoters who do not know the product',
+    fix: 'Training and a product test before the first shift',
+  },
+  {
+    channel: 'BTL',
+    mistake: 'Leads on paper that no one calls',
+    fix: 'Every lead called back and verified within 48 hours',
+  },
+  {
+    channel: 'BTL',
+    mistake: 'No proof the stall was even there',
+    fix: 'Geo-tagged, time-stamped photos of every site',
+  },
+  {
+    channel: 'Merchandising',
+    mistake: 'Displays set up once and never checked',
+    fix: 'Merchandisers revisit and photograph every visit',
+  },
+  {
+    channel: 'All',
+    mistake: 'ATL and BTL telling different stories',
+    fix: 'One idea, one plan, one report',
+  },
+];
+
+const filters = ['All', 'ATL', 'BTL', 'Merchandising'];
+---
+<div class="ugw-mobile-only ugw-m-fail" data-fail-filter>
+  <div class="ugw-m-chips" role="tablist" aria-label="Filter campaign fixes by channel">
+    {filters.map((filter, idx) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-filter-btn={filter}
+        class:list={['ugw-m-chip', { 'is-active': idx === 0 }]}
+      >
+        {filter}
+      </button>
+    ))}
+  </div>
+
+  <div class="ugw-m-fail-list">
+    {items.map((item) => (
+      <article class="ugw-m-fail-card" data-channel={item.channel}>
+        <span class="ugw-m-fail-tag">{item.channel}</span>
+        <div class="ugw-m-fail-row">
+          <span class="ugw-m-fail-label ugw-m-fail-label--bad">Mistake</span>
+          <p class="ugw-m-fail-mistake">{item.mistake}</p>
+        </div>
+        <div class="ugw-m-fail-row">
+          <span class="ugw-m-fail-label ugw-m-fail-label--good">UpGreat fix</span>
+          <p class="ugw-m-fail-fix">{item.fix}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-fail-filter]').forEach(function (root) {
+      var btns = root.querySelectorAll('[data-filter-btn]');
+      var cards = root.querySelectorAll('[data-channel]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter-btn');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var ch = card.getAttribute('data-channel');
+            var show = selected === 'All' || ch === selected || ch === 'All';
+            card.style.display = show ? 'flex' : 'none';
+          });
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ugw-m-fail { display: flex; flex-direction: column; gap: 14px; }
+  .ugw-m-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ugw-m-chip {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 980px;
+    border: 1px solid #E5EAF2;
+    background: #FFFFFF;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ugw-m-chip.is-active {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+  }
+  .ugw-m-fail-list { display: flex; flex-direction: column; gap: 10px; }
+  .ugw-m-fail-card {
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ugw-m-fail-tag {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #2563EB;
+    background: #EFF6FF;
+    padding: 3px 9px;
+    border-radius: 980px;
+  }
+  .ugw-m-fail-row { display: flex; flex-direction: column; gap: 2px; }
+  .ugw-m-fail-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+  .ugw-m-fail-label--bad { color: #64748B; }
+  .ugw-m-fail-label--good { color: #1E40AF; }
+  .ugw-m-fail-mistake { font-size: 14.5px; line-height: 1.45; color: #475569; }
+  .ugw-m-fail-fix { font-size: 15px; line-height: 1.45; font-weight: 600; color: #0B1B3F; }
+</style>

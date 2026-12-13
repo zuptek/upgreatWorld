@@ -480,7 +480,12 @@ const isResourcesActive = resourceItems.some((item) => isCurrent(item.href));
 
   @media (max-width: 1024px) {
     .ugw-nav { display: none !important; }
-    .ugw-mobile-btn { display: inline-flex; }
+    .ugw-mobile-btn { display: inline-flex; min-height: 44px; }
+  }
+  @media (max-width: 768px) {
+    .ugw-top-notice { font-size: 12.5px; padding: 7px 12px; line-height: 1.35; }
+    .ugw-header-inner { min-height: 56px; padding: 0 16px; }
+    .ugw-logo { font-size: 18.5px; }
   }
   @media (max-width: 560px) {
     .ugw-cta { display: none; }

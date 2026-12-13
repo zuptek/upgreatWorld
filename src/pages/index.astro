@@ -1,7 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MobileHeroShowcase from '../components/mobile/MobileHeroShowcase.astro';
+import MobileFailFixes from '../components/mobile/MobileFailFixes.astro';
+import MobileSolutionsExplorer from '../components/mobile/MobileSolutionsExplorer.astro';
+import MobileChannelCompare from '../components/mobile/MobileChannelCompare.astro';
+import MobileFaqAccordion from '../components/mobile/MobileFaqAccordion.astro';
+import MobileStickyBar from '../components/mobile/MobileStickyBar.astro';
 
-const breadcrumb = [{"text":"Home","href":"index"}];
+const breadcrumb = [{ text: 'Home', href: '/' }];
 
 const L = '/assets/brand-logos/';
 const brandRows = [
@@ -38,7 +44,447 @@ const brandRows = [
 ];
 ---
 <Layout title="UpGreat World home" breadcrumb={breadcrumb} active="">
-<section class="ugw-page-section"><div class="ugw-page-content"><p style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #DBEAFE; border-radius: 980px; padding: 6px 16px 6px 6px; font-size: 14px; font-weight: 600; color: #1E40AF"><span style="background: #2563EB; color: #FFFFFF; font-size: 12px; letter-spacing: 1px; padding: 4px 10px; border-radius: 980px">ATL · BTL · TTL</span>India's integrated marketing agency</p><h1 style="font-size: 64px; line-height: 1.06; font-weight: 700; letter-spacing: -2px; max-width: 1040px; color: #0B1B3F">Your Brand. Upgraded. Everywhere.</h1><p style="font-size: 26px; font-weight: 600; color: #2563EB">Seen everywhere. Proven everywhere.</p><p style="font-size: 21px; line-height: 1.6; color: #475569; max-width: 860px">UpGreat World is an integrated marketing agency in Gurugram and Mumbai for ATL, BTL and merchandising. One team plans and runs your TV, print, outdoor, on-ground and in-store campaigns, and proves every site with a geo-tagged photo.</p><div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="build-my-campaign" style="background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(37,99,235,0.25)">Build My Campaign →</a><a href="contact" style="background: #FFFFFF; color: #0B1B3F; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #E5EAF2">Chat on WhatsApp</a></div><div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; color: #475569"><span><span style="color: #2563EB; font-weight: 700">✓</span> 500+ campaigns</span><span><span style="color: #2563EB; font-weight: 700">✓</span> 20+ cities</span><span><span style="color: #2563EB; font-weight: 700">✓</span> Plan in one business day</span><span><span style="color: #2563EB; font-weight: 700">✓</span> Proof on every site</span></div></div><div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 80px"><div style="position: relative; transform: perspective(1600px) rotateX(4deg); transform-origin: center top; box-shadow: 0 60px 90px -50px rgba(11,27,63,0.55); border-radius: 28px"><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 6; background: #0B1B3F; border-radius: 28px; display: flex; align-items: center; justify-content: center; color: #93C5FD; font-size: 18px">Showreel video or hero campaign photo</div><div style="position: absolute; top: 28px; left: 28px; background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.55); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #BFDBFE">UPGREAT PROOF</p><p style="font-size: 17px; font-weight: 600">✓ Geo-tagged photo, every site</p></div><div style="position: absolute; bottom: 28px; right: 28px; background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.55); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #BFDBFE">FREE MEDIA PLAN</p><p style="font-size: 17px; font-weight: 600">Ready in one business day</p></div><div style="position: absolute; bottom: 28px; left: 28px; background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.55); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #BFDBFE">ONE TEAM</p><p style="font-size: 17px; font-weight: 600">ATL · BTL · TTL</p></div></div></div></section><section class="ugw-brands" aria-labelledby="ugw-brands-title"><div class="ugw-brands-head"><p id="ugw-brands-title" class="ugw-brands-eyebrow">TRUSTED BY BRANDS GOING BIG ACROSS INDIA</p><p class="ugw-brands-count"><strong>26 brands</strong> trust UpGreat World with their campaigns</p></div>{brandRows.map((row, i) => (<div class:list={["ugw-marquee", { "ugw-marquee--rev": i % 2 }]}><ul class="ugw-marquee-track">{[...row, ...row].map((b, j) => (<li class="ugw-brand" aria-hidden={j >= row.length ? "true" : undefined}>{b.src ? <img src={b.src} alt={j >= row.length ? "" : b.name} loading="lazy" decoding="async" /> : <span class="ugw-brand-word">{b.name}</span>}</li>))}</ul></div>))}</section><section style="background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 48px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">WHAT WE DO</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">ATL. BTL. TTL. One team.</h2><p style="font-size: 20px; line-height: 1.6; color: #475569; max-width: 760px">Three ways to grow a brand, planned and proved together.</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Make people know you</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">TV, radio, print, outdoor hoardings, digital screens and transit media for reach across a city, state or country.</p><a href="tv-radio-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">See ATL →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">BTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Make people try and buy</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Society and RWA activations, mall activations, sampling, events and in-store merchandising that turn awareness into trial and sales.</p><a href="btl-marketing" style="font-size: 16px; font-weight: 600; color: #2563EB">See BTL →</a></div><div style="background: linear-gradient(145deg, #2563EB, #1E3A8A); color: #FFFFFF; box-shadow: 0 30px 70px -20px rgba(37,99,235,0.55), inset 0 1px 0 rgba(255,255,255,0.25); border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF">TTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #FFFFFF">One idea, every channel</h3><p style="font-size: 17px; line-height: 1.6; color: #DBEAFE">ATL, BTL and merchandising on one plan, one budget and one report, so every channel pushes the same message.</p><a href="media-planning" style="font-size: 16px; font-weight: 600; color: #FFFFFF">See integrated planning →</a></div></div></div></section><section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">WHY ONE AGENCY</p><h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">One team instead of five vendors</h2><p style="font-size: 21px; line-height: 1.6; color: #A5B4CF; max-width: 880px">Most growing brands run TV through one agency, hoardings through a vendor, activations through another team and in-store displays through a fourth. Nobody owns the whole plan, and no two reports match. We plan every channel together, buy it together and report it on one sheet.</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; border-top: 1px solid #1E3363; padding-top: 36px"><div><p style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">500+</p><p style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Campaigns delivered</p></div><div><p style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">20+</p><p style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Cities with on-ground teams</p></div><div><p style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">3</p><p style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Lines: ATL, BTL, TTL</p></div><div><p style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">100%</p><p style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Sites with photo proof</p></div></div></div></section><section style="background: #F5F8FC"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">WHY CAMPAIGNS FAIL</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Why most campaigns fail, and how we stop it</h2><p style="font-size: 20px; line-height: 1.6; color: #475569; max-width: 760px">The same mistakes repeat in campaigns brands ran before they came to us.</p><div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 20px"><table style="width: 100%; border-collapse: collapse; min-width: 560px"><thead><tr><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">Where</th><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">The mistake</th><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">What we do instead</th></tr></thead><tbody><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">National TV for a product sold in three states</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Plan by where buyers live, state by state, language by language</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Hoardings picked by price, not by route</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Map the routes your customers take, then pick sites on them</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">One burst, then silence</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Frequency over weeks, because recall drops fast</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">BTL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Promoters who do not know the product</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Training and a product test before the first shift</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">BTL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Leads on paper that no one calls</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Every lead called back and verified within 48 hours</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">BTL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">No proof the stall was even there</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Geo-tagged, time-stamped photos of every site</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Merchandising</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Displays set up once and never checked</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Merchandisers revisit and photograph every visit</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">All</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL and BTL telling different stories</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">One idea, one plan, one report</td></tr></tbody></table></div></div></section><section style="background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">CAMPAIGN STRATEGY</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">How we build your campaign strategy</h2><div><div style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0"><p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">01</p><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Goal</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">One measurable outcome: awareness in a new state, 5,000 trials, 800 verified leads, or shelf share in 200 stores.</p></div></div><div style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0"><p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">02</p><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Audience map</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Where your buyers live, travel, shop and watch. We start from pincodes and routes, not media lists.</p></div></div><div style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0"><p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">03</p><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Channel mix</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">ATL for reach, BTL for trial, merchandising for the shelf. The split follows the goal.</p></div></div><div style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0"><p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">04</p><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Calendar</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">ATL starts first. BTL follows in the same areas within [2–3] weeks. Merchandising is in place before the activation weekend.</p></div></div><div style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0"><p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">05</p><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Proof plan</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Before launch we agree what evidence each line will produce.</p></div></div><div style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0"><p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">06</p><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Review</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">A mid-campaign check moves budget from what is not working to what is.</p></div></div></div></div></section><section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">ONE LAUNCH, EVERY CHANNEL</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">One launch, every channel</h2><p style="font-size: 20px; line-height: 1.6; color: #A5B4CF; max-width: 760px">How a brand entering Delhi NCR would run with us:</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px"><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">Weeks 1–4</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">ATL</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Regional TV news and FM in Hindi; 30 hoardings on the expressways.</p></div><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">Weeks 2–4</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Transit</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Metro and bus branding on routes into Gurugram and Noida.</p></div><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">Weeks 3–6</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">BTL</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Weekend stalls in 40 gated societies near the hoardings.</p></div><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">Week 3 on</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Merchandising</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">POSM and shelf displays in 150 stores in the same pincodes.</p></div><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">Week 7</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Proof</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">One report with every photo, certificate, lead and store visit.</p></div></div></div></section><section style="background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">ALL SOLUTIONS</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Every channel. One team.</h2><p style="font-size: 20px; line-height: 1.6; color: #475569; max-width: 760px">From prime time to the society gate: pick one channel or let us plan the mix.</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">TV and radio</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Reach a whole state in a week with national and regional TV, FM and cinema.</p><a href="tv-radio-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Print media</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Newspaper ads, inserts and pincode-level distribution.</p><a href="print-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">BTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">BTL and activations</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Society, mall and market activations with trained promoters.</p><a href="btl-marketing" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">BTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">RWA and society</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Weekend stalls, lift and gate branding in gated communities.</p><a href="hyperlocal-marketing" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Outdoor advertising</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Hoardings, unipoles and gantries on the routes your buyers take.</p><a href="outdoor-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Digital OOH</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Screens you can update by hour, bought by slot.</p><a href="digital-ooh" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Transit media</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Buses, metro, autos and cabs, planned by route.</p><a href="transit-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">MERCHANDISING</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Retail and merchandising</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Visual merchandising, POSM, planograms and merchandisers in every store.</p><a href="retail-branding" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">MERCHANDISING</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">POSM and fabrication</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Displays, signage and POSM produced in-house.</p><a href="branding-production" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div><div style="background: linear-gradient(145deg, #2563EB, #1E3A8A); color: #FFFFFF; box-shadow: 0 30px 70px -20px rgba(37,99,235,0.55), inset 0 1px 0 rgba(255,255,255,0.25); border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF">TTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #FFFFFF">Integrated campaigns</h3><p style="font-size: 17px; line-height: 1.6; color: #DBEAFE">ATL, BTL and merchandising on one plan, one budget and one report.</p><a href="media-planning" style="font-size: 16px; font-weight: 600; color: #FFFFFF">Explore →</a></div></div><div><a href="services" style="background: #FFFFFF; color: #0B1B3F; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #E5EAF2">See all 15 solutions →</a></div></div></section><section style="background: #F5F8FC"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">ATL, BTL or merchandising: what does your brand need?</h2><div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 20px"><table style="width: 100%; border-collapse: collapse; min-width: 560px"><thead><tr><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2"></th><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">ATL</th><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">BTL</th><th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">Merchandising</th></tr></thead><tbody><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">What it is</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">TV, radio, print, outdoor, DOOH, transit</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Society, mall, sampling, events</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Visual merchandising, POSM, planograms, merchandisers</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Use it for</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Making people know you</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Making people try you</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Making people pick you off the shelf</td></tr><tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Measured by</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Reach, spots aired</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Contacts, samples, leads</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Stores covered, shelf share, visit photos</td></tr></tbody></table></div><p style="font-size: 18px; line-height: 1.6; color: #475569; max-width: 760px">Most brands need all three. Running them together, on one plan, is what we call TTL.</p></div></section><section style="background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">SELECTED WORK</p><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Work that got noticed</h2><a href="work" style="font-size: 18px; font-weight: 600">See all work →</a></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EFF6FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #1E40AF; font-size: 15px">Campaign photo</div><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">PHARMA · REGIONAL TV</p><h3 style="font-size: 21px; font-weight: 700; line-height: 1.3; color: #0B1B3F">Dr. Morepen Lemolate on TV news in West Bengal and Gujarat</h3><p style="font-size: 15px; color: #475569">[Channels] · [Spots] · [Weeks]</p></div><div style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EFF6FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #1E40AF; font-size: 15px">Campaign photo</div><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">FMCG · TOP 5 METROS</p><h3 style="font-size: 21px; font-weight: 700; line-height: 1.3; color: #0B1B3F">National product launch: 150+ hoardings and 80+ transit assets in 14 days</h3><p style="font-size: 15px; color: #475569">18.5M impressions · 4.3× frequency</p></div><div style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EFF6FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #1E40AF; font-size: 15px">Campaign photo</div><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">REAL ESTATE</p><h3 style="font-size: 21px; font-weight: 700; line-height: 1.3; color: #0B1B3F">Unipoles within 15 km plus mall activations for a mega project</h3><p style="font-size: 15px; color: #475569">Phase 1 sold out</p></div></div></div></section><section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">UPGREAT PROOF</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">If we can't show it, it didn't happen</h2><p style="font-size: 21px; line-height: 1.6; color: #A5B4CF; max-width: 880px">Every hoarding, screen, stall and society gets a geo-tagged, time-stamped photo. Every activation gets a daily count. Every lead gets a callback check. One report lands within 48 hours of the campaign closing.</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px"><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">01</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Plan</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Send cities, audience and budget. Get locations, formats, dates and costs in one business day.</p></div><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">02</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Execute</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Our team books media, designs, prints, fabricates, gets permissions and runs the campaign.</p></div><div style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 30px; font-weight: 700; color: #93C5FD">03</p><h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Prove</h3><p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Photo proof for every site, numbers for every day, one report at the end.</p></div></div></div></section><section style="background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">INDUSTRY EXPERTISE</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Campaigns built for your industry</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Pharma and healthcare</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Regional TV news for OTC brands, chemist branding, society health camps.</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Real estate</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Hoardings on buyer routes, launch-weekend print, society activations in feeder areas.</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">FMCG</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Sampling in societies, markets and malls; synchronised metro-wide launches.</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">BFSI and fintech</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Mall and corporate-park kiosks, compliant print, leads verified by callback.</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Retail</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Store branding at scale and local reach within a 3 km radius.</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Education</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Admission-season print, outdoor near schools and society camps.</p></div></div><div><a href="industries" style="background: #FFFFFF; color: #0B1B3F; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #E5EAF2">See all industries →</a></div></div></section><section style="background: #F5F8FC"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">ENTERPRISE READY</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Built for enterprise procurement</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px"><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Multi-city execution</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Central account manager</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Geo-tagged verification</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">GST invoicing</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">PO-based billing</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">SLA-backed execution</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Campaign documentation</span></div><div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">One consolidated report</span></div></div></div></section><section style="background: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">CLIENT VOICES</p><h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">What our clients say</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">"[Quote]"</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">[Full name], [Title], [Company]</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">"[Quote]"</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">[Full name], [Title], [Company]</p></div><div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">"[Quote]"</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">[Full name], [Title], [Company]</p></div></div></div></section><section style="background: #F5F8FC"><div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 40px"><h2 style="font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Questions brands ask us</h2><div><div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">What is an integrated marketing agency?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">An integrated marketing agency plans and runs all your channels together: TV, radio, print, outdoor, on-ground activations and in-store merchandising. You get one plan, one budget and one report instead of managing separate vendors. UpGreat World is an integrated ATL, BTL and merchandising agency based in Gurugram and Mumbai.</p></div><div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">What is the difference between ATL, BTL and merchandising?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">ATL is mass media such as TV, radio, print, outdoor, digital screens and transit, used for reach. BTL is direct, targeted activity such as society activations, sampling and events, used for trial and leads. Merchandising is what happens inside the store: displays, POSM, planograms and merchandisers. TTL runs all of them on one plan and one budget.</p></div><div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">Does UpGreat World work outside Delhi NCR?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">Yes. We run campaigns across India from Gurugram and Mumbai, with our own teams in both regions and audited partner teams in other cities. Every city gets the same UpGreat Proof report.</p></div><div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">How fast can you send a media plan?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">Within one business day of receiving your cities, audience and budget. The plan is free; you pay only for what you approve.</p></div></div></div></section><section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px"><p style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">GET A FREE MEDIA PLAN</p><div style="display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">Let's make your brand unmissable</h2><p style="font-size: 20px; line-height: 1.6; color: #A5B4CF; max-width: 660px">Share your cities, audience and budget. A planner calls you within [4 working hours]; your media plan follows within one business day.</p></div><div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="build-my-campaign" style="background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(37,99,235,0.25)">Send my brief →</a><a href="contact" style="background: rgba(255,255,255,0.04); color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #2A3F6E">Call +91 98912 96555</a><a href="contact" style="background: rgba(255,255,255,0.04); color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #2A3F6E">WhatsApp a planner</a></div></div></section>
+  {/* Hero: Desktop */}
+  <section class="ugw-page-section ugw-desktop-only">
+    <div class="ugw-page-content">
+      <p style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #DBEAFE; border-radius: 980px; padding: 6px 16px 6px 6px; font-size: 14px; font-weight: 600; color: #1E40AF">
+        <span style="background: #2563EB; color: #FFFFFF; font-size: 12px; letter-spacing: 1px; padding: 4px 10px; border-radius: 980px">ATL · BTL · TTL</span>
+        India's integrated marketing agency
+      </p>
+      <h1 style="font-size: 64px; line-height: 1.06; font-weight: 700; letter-spacing: -2px; max-width: 1040px; color: #0B1B3F">Your Brand. Upgraded. Everywhere.</h1>
+      <p style="font-size: 26px; font-weight: 600; color: #2563EB">Seen everywhere. Proven everywhere.</p>
+      <p style="font-size: 21px; line-height: 1.6; color: #475569; max-width: 860px">UpGreat World is an integrated marketing agency in Gurugram and Mumbai for ATL, BTL and merchandising. One team plans and runs your TV, print, outdoor, on-ground and in-store campaigns, and proves every site with a geo-tagged photo.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="/build-my-campaign" style="background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(37,99,235,0.25)">Build My Campaign →</a>
+        <a href="/contact" style="background: #FFFFFF; color: #0B1B3F; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #E5EAF2">Chat on WhatsApp</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; color: #475569">
+        <span><span style="color: #2563EB; font-weight: 700">✓</span> 500+ campaigns</span>
+        <span><span style="color: #2563EB; font-weight: 700">✓</span> 20+ cities</span>
+        <span><span style="color: #2563EB; font-weight: 700">✓</span> Plan in one business day</span>
+        <span><span style="color: #2563EB; font-weight: 700">✓</span> Proof on every site</span>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 80px">
+      <div style="position: relative; transform: perspective(1600px) rotateX(4deg); transform-origin: center top; box-shadow: 0 60px 90px -50px rgba(11,27,63,0.55); border-radius: 28px">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 6; background: #0B1B3F; border-radius: 28px; display: flex; align-items: center; justify-content: center; color: #93C5FD; font-size: 18px">Showreel video or hero campaign photo</div>
+        <div style="position: absolute; top: 28px; left: 28px; background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.55); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #BFDBFE">UPGREAT PROOF</p>
+          <p style="font-size: 17px; font-weight: 600">✓ Geo-tagged photo, every site</p>
+        </div>
+        <div style="position: absolute; bottom: 28px; right: 28px; background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.55); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #BFDBFE">FREE MEDIA PLAN</p>
+          <p style="font-size: 17px; font-weight: 600">Ready in one business day</p>
+        </div>
+        <div style="position: absolute; bottom: 28px; left: 28px; background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.35); border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.55); color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #BFDBFE">ONE TEAM</p>
+          <p style="font-size: 17px; font-weight: 600">ATL · BTL · TTL</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Hero: Mobile-only component */}
+  <MobileHeroShowcase />
+
+  {/* Trusted Brands */}
+  <section class="ugw-brands" aria-labelledby="ugw-brands-title">
+    <div class="ugw-brands-head">
+      <p id="ugw-brands-title" class="ugw-brands-eyebrow">TRUSTED BY BRANDS GOING BIG ACROSS INDIA</p>
+    </div>
+    {brandRows.map((row, i) => (
+      <div class:list={['ugw-marquee', { 'ugw-marquee--rev': i % 2 }]}>
+        <ul class="ugw-marquee-track">
+          {[...row, ...row].map((b, j) => (
+            <li class="ugw-brand" aria-hidden={j >= row.length ? 'true' : undefined}>
+              {b.src ? (
+                <img src={b.src} alt={j >= row.length ? '' : b.name} loading="lazy" decoding="async" />
+              ) : (
+                <span class="ugw-brand-word">{b.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  {/* What We Do */}
+  <section style="background: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 48px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">WHAT WE DO</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">ATL. BTL. TTL. One team.</h2>
+      <p class="ugw-m-sub" style="font-size: 20px; line-height: 1.6; color: #475569; max-width: 760px">Three ways to grow a brand, planned and proved together.</p>
+      <div class="ugw-m-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px">
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p>
+          <h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Make people know you</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #475569">TV, radio, print, outdoor hoardings, digital screens and transit media for reach across a city, state or country.</p>
+          <a href="/tv-radio-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">See ATL →</a>
+        </div>
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px">
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">BTL</p>
+          <h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Make people try and buy</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #475569">Society and RWA activations, mall activations, sampling, events and in-store merchandising that turn awareness into trial and sales.</p>
+          <a href="/btl-marketing" style="font-size: 16px; font-weight: 600; color: #2563EB">See BTL →</a>
+        </div>
+        <div class="ugw-m-card" style="background: linear-gradient(145deg, #2563EB, #1E3A8A); color: #FFFFFF; box-shadow: 0 30px 70px -20px rgba(37,99,235,0.55), inset 0 1px 0 rgba(255,255,255,0.25); border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 12px">
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF">TTL</p>
+          <h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #FFFFFF">One idea, every channel</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #DBEAFE">ATL, BTL and merchandising on one plan, one budget and one report, so every channel pushes the same message.</p>
+          <a href="/media-planning" style="font-size: 16px; font-weight: 600; color: #FFFFFF">See integrated planning →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Why One Agency */}
+  <section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">WHY ONE AGENCY</p>
+      <h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">One team instead of five vendors</h2>
+      <p class="ugw-m-sub" style="font-size: 21px; line-height: 1.6; color: #A5B4CF; max-width: 880px">Most growing brands run TV through one agency, hoardings through a vendor, activations through another team and in-store displays through a fourth. Nobody owns the whole plan, and no two reports match. We plan every channel together, buy it together and report it on one sheet.</p>
+      <div class="ugw-m-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; border-top: 1px solid #1E3363; padding-top: 36px">
+        <div>
+          <p class="ugw-m-stat-num" style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">500+</p>
+          <p class="ugw-m-stat-label" style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Campaigns delivered</p>
+        </div>
+        <div>
+          <p class="ugw-m-stat-num" style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">20+</p>
+          <p class="ugw-m-stat-label" style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Cities with on-ground teams</p>
+        </div>
+        <div>
+          <p class="ugw-m-stat-num" style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">3</p>
+          <p class="ugw-m-stat-label" style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Lines: ATL, BTL, TTL</p>
+        </div>
+        <div>
+          <p class="ugw-m-stat-num" style="font-size: 48px; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">100%</p>
+          <p class="ugw-m-stat-label" style="font-size: 16px; color: #A5B4CF; margin-top: 6px">Sites with photo proof</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Why Campaigns Fail */}
+  <section style="background: #F5F8FC">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">WHY CAMPAIGNS FAIL</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Why most campaigns fail, and how we stop it</h2>
+      <p class="ugw-m-sub" style="font-size: 20px; line-height: 1.6; color: #475569; max-width: 760px">The same mistakes repeat in campaigns brands ran before they came to us.</p>
+
+      <div class="ugw-desktop-only" style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 20px">
+        <table style="width: 100%; border-collapse: collapse; min-width: 560px">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">Where</th>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">The mistake</th>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">What we do instead</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">National TV for a product sold in three states</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Plan by where buyers live, state by state, language by language</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Hoardings picked by price, not by route</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Map the routes your customers take, then pick sites on them</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">One burst, then silence</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Frequency over weeks, because recall drops fast</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">BTL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Promoters who do not know the product</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Training and a product test before the first shift</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">BTL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Leads on paper that no one calls</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Every lead called back and verified within 48 hours</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">BTL</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">No proof the stall was even there</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Geo-tagged, time-stamped photos of every site</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Merchandising</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Displays set up once and never checked</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Merchandisers revisit and photograph every visit</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">All</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">ATL and BTL telling different stories</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">One idea, one plan, one report</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <MobileFailFixes />
+    </div>
+  </section>
+
+  {/* Campaign Strategy */}
+  <section style="background: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">CAMPAIGN STRATEGY</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">How we build your campaign strategy</h2>
+      <div>
+        <div class="ugw-m-step" style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0">
+          <p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">01</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Goal</h3>
+            <p style="font-size: 17px; line-height: 1.6; color: #475569">One measurable outcome: awareness in a new state, 5,000 trials, 800 verified leads, or shelf share in 200 stores.</p>
+          </div>
+        </div>
+        <div class="ugw-m-step" style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0">
+          <p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">02</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Audience map</h3>
+            <p style="font-size: 17px; line-height: 1.6; color: #475569">Where your buyers live, travel, shop and watch. We start from pincodes and routes, not media lists.</p>
+          </div>
+        </div>
+        <div class="ugw-m-step" style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0">
+          <p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">03</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Channel mix</h3>
+            <p style="font-size: 17px; line-height: 1.6; color: #475569">ATL for reach, BTL for trial, merchandising for the shelf. The split follows the goal.</p>
+          </div>
+        </div>
+        <div class="ugw-m-step" style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0">
+          <p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">04</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Calendar</h3>
+            <p style="font-size: 17px; line-height: 1.6; color: #475569">ATL starts first. BTL follows in the same areas within [2–3] weeks. Merchandising is in place before the activation weekend.</p>
+          </div>
+        </div>
+        <div class="ugw-m-step" style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0">
+          <p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">05</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Proof plan</h3>
+            <p style="font-size: 17px; line-height: 1.6; color: #475569">Before launch we agree what evidence each line will produce.</p>
+          </div>
+        </div>
+        <div class="ugw-m-step" style="display: flex; gap: 24px; align-items: flex-start; border-top: 1px solid #E5EAF2; padding: 20px 0">
+          <p style="font-size: 15px; font-weight: 700; color: #2563EB; min-width: 32px">06</p>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h3 style="font-size: 22px; font-weight: 700; color: #0B1B3F">Review</h3>
+            <p style="font-size: 17px; line-height: 1.6; color: #475569">A mid-campaign check moves budget from what is not working to what is.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* One Launch, Every Channel */}
+  <section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">ONE LAUNCH, EVERY CHANNEL</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">One launch, every channel</h2>
+      <p class="ugw-m-sub" style="font-size: 20px; line-height: 1.6; color: #A5B4CF; max-width: 760px">How a brand entering Delhi NCR would run with us:</p>
+      <p class="ugw-mobile-only ugw-m-swipe-hint ugw-m-swipe-hint--dark">Swipe timeline &rarr;</p>
+      <div class="ugw-m-snap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+        <div class="ugw-m-snap-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">Weeks 1–4</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">ATL</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Regional TV news and FM in Hindi; 30 hoardings on the expressways.</p>
+        </div>
+        <div class="ugw-m-snap-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">Weeks 2–4</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Transit</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Metro and bus branding on routes into Gurugram and Noida.</p>
+        </div>
+        <div class="ugw-m-snap-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">Weeks 3–6</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">BTL</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Weekend stalls in 40 gated societies near the hoardings.</p>
+        </div>
+        <div class="ugw-m-snap-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">Week 3 on</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Merchandising</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">POSM and shelf displays in 150 stores in the same pincodes.</p>
+        </div>
+        <div class="ugw-m-snap-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">Week 7</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Proof</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">One report with every photo, certificate, lead and store visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* All Solutions */}
+  <section style="background: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">ALL SOLUTIONS</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Every channel. One team.</h2>
+      <p class="ugw-m-sub" style="font-size: 20px; line-height: 1.6; color: #475569; max-width: 760px">From prime time to the society gate: pick one channel or let us plan the mix.</p>
+
+      <div class="ugw-desktop-only" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">TV and radio</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Reach a whole state in a week with national and regional TV, FM and cinema.</p><a href="/tv-radio-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Print media</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Newspaper ads, inserts and pincode-level distribution.</p><a href="/print-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">BTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">BTL and activations</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Society, mall and market activations with trained promoters.</p><a href="/btl-marketing" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">BTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">RWA and society</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Weekend stalls, lift and gate branding in gated communities.</p><a href="/hyperlocal-marketing" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Outdoor advertising</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Hoardings, unipoles and gantries on the routes your buyers take.</p><a href="/outdoor-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Digital OOH</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Screens you can update by hour, bought by slot.</p><a href="/digital-ooh" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">ATL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Transit media</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Buses, metro, autos and cabs, planned by route.</p><a href="/transit-advertising" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">MERCHANDISING</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Retail and merchandising</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Visual merchandising, POSM, planograms and merchandisers in every store.</p><a href="/retail-branding" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">MERCHANDISING</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">POSM and fabrication</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Displays, signage and POSM produced in-house.</p><a href="/branding-production" style="font-size: 16px; font-weight: 600; color: #2563EB">Explore →</a></div>
+        <div style="background: linear-gradient(145deg, #2563EB, #1E3A8A); color: #FFFFFF; box-shadow: 0 30px 70px -20px rgba(37,99,235,0.55), inset 0 1px 0 rgba(255,255,255,0.25); border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF">TTL</p><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #FFFFFF">Integrated campaigns</h3><p style="font-size: 17px; line-height: 1.6; color: #DBEAFE">ATL, BTL and merchandising on one plan, one budget and one report.</p><a href="/media-planning" style="font-size: 16px; font-weight: 600; color: #FFFFFF">Explore →</a></div>
+      </div>
+      <div class="ugw-desktop-only">
+        <a href="/services" style="background: #FFFFFF; color: #0B1B3F; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #E5EAF2">See all 15 solutions →</a>
+      </div>
+
+      <MobileSolutionsExplorer />
+    </div>
+  </section>
+
+  {/* ATL, BTL or Merchandising Comparison */}
+  <section style="background: #F5F8FC">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">ATL, BTL or merchandising: what does your brand need?</h2>
+
+      <div class="ugw-desktop-only" style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 20px">
+        <table style="width: 100%; border-collapse: collapse; min-width: 560px">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2"></th>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">ATL</th>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">BTL</th>
+              <th style="text-align: left; padding: 14px 18px; font-size: 14px; font-weight: 700; color: #0B1B3F; border-bottom: 1px solid #E5EAF2">Merchandising</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">What it is</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">TV, radio, print, outdoor, DOOH, transit</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Society, mall, sampling, events</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Visual merchandising, POSM, planograms, merchandisers</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Use it for</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Making people know you</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Making people try you</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Making people pick you off the shelf</td></tr>
+            <tr><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Measured by</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Reach, spots aired</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Contacts, samples, leads</td><td style="padding: 14px 18px; font-size: 16px; line-height: 1.5; color: #475569; border-bottom: 1px solid #E5EAF2">Stores covered, shelf share, visit photos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <MobileChannelCompare />
+
+      <p class="ugw-m-sub" style="font-size: 18px; line-height: 1.6; color: #475569; max-width: 760px">Most brands need all three. Running them together, on one plan, is what we call TTL.</p>
+    </div>
+  </section>
+
+  {/* Selected Work */}
+  <section style="background: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">SELECTED WORK</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Work that got noticed</h2>
+        <a href="/work" style="font-size: 18px; font-weight: 600">See all work →</a>
+      </div>
+      <p class="ugw-mobile-only ugw-m-swipe-hint">Swipe case studies &rarr;</p>
+      <div class="ugw-m-snap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <div class="ugw-m-snap-card" style="display: flex; flex-direction: column; gap: 12px">
+          <div data-picture-slot class="ugw-m-work-pic" style="width: 100%; aspect-ratio: 4 / 3; background: #EFF6FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #1E40AF; font-size: 15px">Campaign photo</div>
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">PHARMA · REGIONAL TV</p>
+          <h3 style="font-size: 21px; font-weight: 700; line-height: 1.3; color: #0B1B3F">Dr. Morepen Lemolate on TV news in West Bengal and Gujarat</h3>
+          <p style="font-size: 15px; color: #475569">[Channels] · [Spots] · [Weeks]</p>
+        </div>
+        <div class="ugw-m-snap-card" style="display: flex; flex-direction: column; gap: 12px">
+          <div data-picture-slot class="ugw-m-work-pic" style="width: 100%; aspect-ratio: 4 / 3; background: #EFF6FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #1E40AF; font-size: 15px">Campaign photo</div>
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">FMCG · TOP 5 METROS</p>
+          <h3 style="font-size: 21px; font-weight: 700; line-height: 1.3; color: #0B1B3F">National product launch: 150+ hoardings and 80+ transit assets in 14 days</h3>
+          <p style="font-size: 15px; color: #475569">18.5M impressions · 4.3× frequency</p>
+        </div>
+        <div class="ugw-m-snap-card" style="display: flex; flex-direction: column; gap: 12px">
+          <div data-picture-slot class="ugw-m-work-pic" style="width: 100%; aspect-ratio: 4 / 3; background: #EFF6FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #1E40AF; font-size: 15px">Campaign photo</div>
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2563EB">REAL ESTATE</p>
+          <h3 style="font-size: 21px; font-weight: 700; line-height: 1.3; color: #0B1B3F">Unipoles within 15 km plus mall activations for a mega project</h3>
+          <p style="font-size: 15px; color: #475569">Phase 1 sold out</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* UpGreat Proof */}
+  <section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">UPGREAT PROOF</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">If we can't show it, it didn't happen</h2>
+      <p class="ugw-m-sub" style="font-size: 21px; line-height: 1.6; color: #A5B4CF; max-width: 880px">Every hoarding, screen, stall and society gets a geo-tagged, time-stamped photo. Every activation gets a daily count. Every lead gets a callback check. One report lands within 48 hours of the campaign closing.</p>
+      <div class="ugw-m-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+        <div class="ugw-m-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">01</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Plan</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Send cities, audience and budget. Get locations, formats, dates and costs in one business day.</p>
+        </div>
+        <div class="ugw-m-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">02</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Execute</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Our team books media, designs, prints, fabricates, gets permissions and runs the campaign.</p>
+        </div>
+        <div class="ugw-m-card" style="background: rgba(255,255,255,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(147,197,253,0.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-size: 30px; font-weight: 700; color: #93C5FD">03</p>
+          <h3 style="font-size: 24px; font-weight: 700; color: #FFFFFF">Prove</h3>
+          <p style="font-size: 17px; line-height: 1.6; color: #A5B4CF">Photo proof for every site, numbers for every day, one report at the end.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Industry Expertise */}
+  <section style="background: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">INDUSTRY EXPERTISE</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Campaigns built for your industry</h2>
+      <div class="ugw-m-industries" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Pharma and healthcare</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Regional TV news for OTC brands, chemist branding, society health camps.</p></div>
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Real estate</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Hoardings on buyer routes, launch-weekend print, society activations in feeder areas.</p></div>
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">FMCG</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Sampling in societies, markets and malls; synchronised metro-wide launches.</p></div>
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">BFSI and fintech</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Mall and corporate-park kiosks, compliant print, leads verified by callback.</p></div>
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Retail</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Store branding at scale and local reach within a 3 km radius.</p></div>
+        <div class="ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">Education</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">Admission-season print, outdoor near schools and society camps.</p></div>
+      </div>
+      <div>
+        <a href="/industries" class="ugw-m-full-btn" style="background: #FFFFFF; color: #0B1B3F; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #E5EAF2">See all industries →</a>
+      </div>
+    </div>
+  </section>
+
+  {/* Enterprise Ready */}
+  <section style="background: #F5F8FC">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">ENTERPRISE READY</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Built for enterprise procurement</h2>
+      <div class="ugw-m-enterprise" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Multi-city execution</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Central account manager</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Geo-tagged verification</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">GST invoicing</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">PO-based billing</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">SLA-backed execution</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">Campaign documentation</span></div>
+        <div class="ugw-m-ent-item" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 14px; padding: 16px 18px"><span style="color: #2563EB; font-weight: 700">✓</span><span style="font-size: 17px; color: #0B1B3F">One consolidated report</span></div>
+      </div>
+    </div>
+  </section>
+
+  {/* Client Voices */}
+  <section style="background: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #2563EB">CLIENT VOICES</p>
+      <h2 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">What our clients say</h2>
+      <div class="ugw-m-snap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <div class="ugw-m-snap-card ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">"[Quote]"</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">[Full name], [Title], [Company]</p></div>
+        <div class="ugw-m-snap-card ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">"[Quote]"</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">[Full name], [Title], [Company]</p></div>
+        <div class="ugw-m-snap-card ugw-m-card" style="background: #FFFFFF; border: 1px solid #E5EAF2; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(11,27,63,0.30), 0 1px 3px rgba(11,27,63,0.06); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px; color: #0B1B3F">"[Quote]"</h3><p style="font-size: 17px; line-height: 1.6; color: #475569">[Full name], [Title], [Company]</p></div>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section style="background: #F5F8FC">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 40px">
+      <h2 style="font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #0B1B3F">Questions brands ask us</h2>
+
+      <div class="ugw-desktop-only">
+        <div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">What is an integrated marketing agency?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">An integrated marketing agency plans and runs all your channels together: TV, radio, print, outdoor, on-ground activations and in-store merchandising. You get one plan, one budget and one report instead of managing separate vendors. UpGreat World is an integrated ATL, BTL and merchandising agency based in Gurugram and Mumbai.</p></div>
+        <div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">What is the difference between ATL, BTL and merchandising?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">ATL is mass media such as TV, radio, print, outdoor, digital screens and transit, used for reach. BTL is direct, targeted activity such as society activations, sampling and events, used for trial and leads. Merchandising is what happens inside the store: displays, POSM, planograms and merchandisers. TTL runs all of them on one plan and one budget.</p></div>
+        <div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">Does UpGreat World work outside Delhi NCR?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">Yes. We run campaigns across India from Gurugram and Mumbai, with our own teams in both regions and audited partner teams in other cities. Every city gets the same UpGreat Proof report.</p></div>
+        <div style="border-top: 1px solid #E5EAF2; padding: 22px 0; display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 21px; font-weight: 700; color: #0B1B3F">How fast can you send a media plan?</h3><p style="font-size: 17px; line-height: 1.6; color: #475569; max-width: 860px">Within one business day of receiving your cities, audience and budget. The plan is free; you pay only for what you approve.</p></div>
+      </div>
+
+      <MobileFaqAccordion />
+    </div>
+  </section>
+
+  {/* Final CTA */}
+  <section style="background-color: #0B1B3F; background-image: radial-gradient(circle at 15% 20%, rgba(37,99,235,0.45) 0%, rgba(37,99,235,0) 40%), radial-gradient(circle at 85% 80%, rgba(79,70,229,0.35) 0%, rgba(79,70,229,0) 42%); color: #FFFFFF">
+    <div class="ugw-m-sec" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <p class="ugw-m-eyebrow" style="font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #93C5FD">GET A FREE MEDIA PLAN</p>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF">Let's make your brand unmissable</h2>
+        <p class="ugw-m-sub" style="font-size: 20px; line-height: 1.6; color: #A5B4CF; max-width: 660px">Share your cities, audience and budget. A planner calls you within [4 working hours]; your media plan follows within one business day.</p>
+      </div>
+      <div class="ugw-m-cta-group" style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="/build-my-campaign" style="background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(37,99,235,0.25)">Send my brief →</a>
+        <a href="tel:+919891296555" style="background: rgba(255,255,255,0.04); color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #2A3F6E">Call +91 98912 96555</a>
+        <a href="tel:+919355666604" style="background: rgba(255,255,255,0.04); color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #2A3F6E">Call +91 93556 66604</a>
+        <a href="/contact" style="background: rgba(255,255,255,0.04); color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 1px solid #2A3F6E">WhatsApp a planner</a>
+      </div>
+    </div>
+  </section>
+
+  <MobileStickyBar />
 </Layout>
 
 <style>
@@ -65,8 +511,6 @@ const brandRows = [
     gap: 12px;
   }
   .ugw-brands-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: #64748B; margin: 0; }
-  .ugw-brands-count { font-size: 15px; color: #475569; margin: 0; }
-  .ugw-brands-count strong { color: #0B1B3F; }
 
   .ugw-marquee {
     --gap: 72px;
@@ -82,9 +526,9 @@ const brandRows = [
     align-items: center;
     gap: var(--gap);
     width: max-content;
-    animation: ugw-brands-scroll 60s linear infinite;
+    animation: ugw-brands-scroll 28s linear infinite;
   }
-  .ugw-marquee--rev .ugw-marquee-track { animation-direction: reverse; animation-duration: 54s; }
+  .ugw-marquee--rev .ugw-marquee-track { animation-direction: reverse; animation-duration: 24s; }
   .ugw-marquee:hover .ugw-marquee-track { animation-play-state: paused; }
   @keyframes ugw-brands-scroll {
     from { transform: translateX(0); }
@@ -128,12 +572,92 @@ const brandRows = [
   }
   .ugw-brand:hover .ugw-brand-word { color: #2563EB; }
 
+  .ugw-m-swipe-hint {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #64748B;
+    margin-top: -10px;
+  }
+  .ugw-m-swipe-hint--dark { color: #93C5FD; }
+
   @media (max-width: 768px) {
-    .ugw-brands { padding: 40px 0; gap: 20px; }
+    .ugw-brands { padding: 32px 0; gap: 16px; }
+    .ugw-brands-head { padding: 0 16px; }
     .ugw-marquee { --gap: 44px; }
-    .ugw-brand { height: 80px; min-width: 110px; }
-    .ugw-brand img { max-height: 56px; max-width: 150px; }
-    .ugw-brand-word { font-size: 22px; }
+    .ugw-brand { height: 72px; min-width: 105px; }
+    .ugw-brand img { max-height: 50px; max-width: 140px; }
+    .ugw-brand-word { font-size: 20px; }
+
+    .ugw-m-sec { padding: 48px 16px !important; gap: 22px !important; }
+    .ugw-m-eyebrow { font-size: 12px !important; letter-spacing: 1.2px !important; }
+    .ugw-m-sub { font-size: 16px !important; line-height: 1.55 !important; }
+
+    .ugw-m-cards-grid,
+    .ugw-m-industries { grid-template-columns: 1fr !important; gap: 12px !important; }
+    .ugw-m-card { padding: 22px 18px !important; border-radius: 18px !important; gap: 8px !important; }
+    .ugw-m-card h3 { font-size: 20px !important; }
+    .ugw-m-card p { font-size: 15px !important; line-height: 1.55 !important; }
+
+    .ugw-m-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; padding-top: 24px !important; }
+    .ugw-m-stat-num { font-size: 34px !important; }
+    .ugw-m-stat-label { font-size: 13.5px !important; margin-top: 4px !important; }
+
+    .ugw-m-step { gap: 14px !important; padding: 14px 0 !important; }
+    .ugw-m-step h3 { font-size: 18.5px !important; }
+    .ugw-m-step p { font-size: 15px !important; line-height: 1.55 !important; }
+
+    .ugw-m-snap {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 12px !important;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .ugw-m-snap::-webkit-scrollbar { display: none; }
+    .ugw-m-snap-card {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+      padding: 22px 18px !important;
+    }
+    .ugw-m-snap-card > p:first-child { font-size: 24px !important; }
+    .ugw-m-snap-card h3 { font-size: 19px !important; }
+    .ugw-m-work-pic { aspect-ratio: 16 / 10 !important; border-radius: 16px !important; }
+
+    .ugw-m-enterprise { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+    .ugw-m-ent-item { padding: 12px !important; gap: 8px !important; border-radius: 12px !important; }
+    .ugw-m-ent-item span:last-child { font-size: 13.5px !important; line-height: 1.35; }
+
+    .ugw-m-full-btn {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15.5px !important;
+      padding: 12px 20px !important;
+    }
+
+    .ugw-m-cta-group { flex-direction: column !important; gap: 10px !important; }
+    .ugw-m-cta-group a {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 15.5px !important;
+      padding: 14px 20px !important;
+    }
+
+    :global(body:has(.ugw-m-sticky-bar) .ugw-footer) {
+      padding-bottom: 72px;
+    }
+  }
+  @media (max-width: 360px) {
+    .ugw-m-enterprise { grid-template-columns: 1fr !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ugw-marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }

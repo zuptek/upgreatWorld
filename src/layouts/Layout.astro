@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { SITE_URL } from '../data/sitePages';
 import '../styles/global.css';
 
@@ -52,6 +53,7 @@ const canonicalUrl = `${SITE_URL}${cleanPath}`;
       <slot />
 
       <Footer />
+      <WhatsAppFloat />
     </div>
 
     <script is:inline>{`

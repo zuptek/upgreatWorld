@@ -1,0 +1,158 @@
+---
+// Mobile-only filterable Solutions explorer (avoids 10 tall stacked cards on mobile)
+const solutions = [
+  { group: 'ATL', badge: 'ATL', title: 'TV and radio', desc: 'Reach a whole state in a week with national and regional TV, FM and cinema.', href: '/tv-radio-advertising' },
+  { group: 'ATL', badge: 'ATL', title: 'Print media', desc: 'Newspaper ads, inserts and pincode-level distribution.', href: '/print-advertising' },
+  { group: 'BTL', badge: 'BTL', title: 'BTL and activations', desc: 'Society, mall and market activations with trained promoters.', href: '/btl-marketing' },
+  { group: 'BTL', badge: 'BTL', title: 'RWA and society', desc: 'Weekend stalls, lift and gate branding in gated communities.', href: '/hyperlocal-marketing' },
+  { group: 'ATL', badge: 'ATL', title: 'Outdoor advertising', desc: 'Hoardings, unipoles and gantries on the routes your buyers take.', href: '/outdoor-advertising' },
+  { group: 'ATL', badge: 'ATL', title: 'Digital OOH', desc: 'Screens you can update by hour, bought by slot.', href: '/digital-ooh' },
+  { group: 'ATL', badge: 'ATL', title: 'Transit media', desc: 'Buses, metro, autos and cabs, planned by route.', href: '/transit-advertising' },
+  { group: 'Merch & TTL', badge: 'MERCHANDISING', title: 'Retail and merchandising', desc: 'Visual merchandising, POSM, planograms and merchandisers in every store.', href: '/retail-branding' },
+  { group: 'Merch & TTL', badge: 'MERCHANDISING', title: 'POSM and fabrication', desc: 'Displays, signage and POSM produced in-house.', href: '/branding-production' },
+  { group: 'Merch & TTL', badge: 'TTL', title: 'Integrated campaigns', desc: 'ATL, BTL and merchandising on one plan, one budget and one report.', href: '/media-planning', featured: true },
+];
+
+const tabs = ['All', 'ATL', 'BTL', 'Merch & TTL'];
+---
+<div class="ugw-mobile-only ugw-m-sol" data-sol-filter>
+  <div class="ugw-m-sol-tabs" role="tablist" aria-label="Filter solutions by category">
+    {tabs.map((tab, idx) => (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-sol-tab={tab}
+        class:list={['ugw-m-sol-tab', { 'is-active': idx === 0 }]}
+      >
+        {tab}
+      </button>
+    ))}
+  </div>
+
+  <div class="ugw-m-sol-list">
+    {solutions.map((s) => (
+      <a
+        href={s.href}
+        data-sol-group={s.group}
+        class:list={['ugw-m-sol-card', { 'ugw-m-sol-card--featured': s.featured }]}
+      >
+        <div class="ugw-m-sol-top">
+          <span class="ugw-m-sol-badge">{s.badge}</span>
+          <span class="ugw-m-sol-arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <h3 class="ugw-m-sol-title">{s.title}</h3>
+        <p class="ugw-m-sol-desc">{s.desc}</p>
+      </a>
+    ))}
+  </div>
+
+  <a href="/services" class="ugw-m-sol-all">See all 15 solutions &rarr;</a>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-sol-filter]').forEach(function (root) {
+      var btns = root.querySelectorAll('[data-sol-tab]');
+      var cards = root.querySelectorAll('[data-sol-group]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-sol-tab');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var grp = card.getAttribute('data-sol-group');
+            card.style.display = selected === 'All' || grp === selected ? 'flex' : 'none';
+          });
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ugw-m-sol { display: flex; flex-direction: column; gap: 14px; }
+  .ugw-m-sol-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ugw-m-sol-tab {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 980px;
+    border: 1px solid #E5EAF2;
+    background: #FFFFFF;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ugw-m-sol-tab.is-active {
+    background: #0B1B3F;
+    border-color: #0B1B3F;
+    color: #FFFFFF;
+  }
+  .ugw-m-sol-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ugw-m-sol-card {
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    box-shadow: 0 12px 28px -22px rgba(11, 27, 63, 0.25);
+  }
+  .ugw-m-sol-card:hover { text-decoration: none; }
+  .ugw-m-sol-card--featured {
+    background: linear-gradient(145deg, #2563EB, #1E3A8A);
+    border-color: transparent;
+    color: #FFFFFF;
+  }
+  .ugw-m-sol-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ugw-m-sol-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    color: #2563EB;
+  }
+  .ugw-m-sol-card--featured .ugw-m-sol-badge { color: #DBEAFE; }
+  .ugw-m-sol-arrow { font-size: 16px; font-weight: 700; color: #2563EB; }
+  .ugw-m-sol-card--featured .ugw-m-sol-arrow { color: #FFFFFF; }
+  .ugw-m-sol-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0B1B3F;
+  }
+  .ugw-m-sol-card--featured .ugw-m-sol-title { color: #FFFFFF; }
+  .ugw-m-sol-desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #475569;
+  }
+  .ugw-m-sol-card--featured .ugw-m-sol-desc { color: #DBEAFE; }
+  .ugw-m-sol-all {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #0B1B3F;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #E5EAF2;
+    text-decoration: none;
+  }
+</style>

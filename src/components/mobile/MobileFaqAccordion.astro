@@ -1,0 +1,78 @@
+---
+// Mobile-only collapsible FAQ accordion using native <details>/<summary>
+const faqs = [
+  {
+    q: 'What is an integrated marketing agency?',
+    a: 'An integrated marketing agency plans and runs all your channels together: TV, radio, print, outdoor, on-ground activations and in-store merchandising. You get one plan, one budget and one report instead of managing separate vendors. UpGreat World is an integrated ATL, BTL and merchandising agency based in Gurugram and Mumbai.',
+  },
+  {
+    q: 'What is the difference between ATL, BTL and merchandising?',
+    a: 'ATL is mass media such as TV, radio, print, outdoor, digital screens and transit, used for reach. BTL is direct, targeted activity such as society activations, sampling and events, used for trial and leads. Merchandising is what happens inside the store: displays, POSM, planograms and merchandisers. TTL runs all of them on one plan and one budget.',
+  },
+  {
+    q: 'Does UpGreat World work outside Delhi NCR?',
+    a: 'Yes. We run campaigns across India from Gurugram and Mumbai, with our own teams in both regions and audited partner teams in other cities. Every city gets the same UpGreat Proof report.',
+  },
+  {
+    q: 'How fast can you send a media plan?',
+    a: 'Within one business day of receiving your cities, audience and budget. The plan is free; you pay only for what you approve.',
+  },
+];
+---
+<div class="ugw-mobile-only ugw-m-faq">
+  {faqs.map((item, idx) => (
+    <details class="ugw-m-faq-item" open={idx === 0}>
+      <summary class="ugw-m-faq-q">
+        <span>{item.q}</span>
+        <span class="ugw-m-faq-icon" aria-hidden="true">+</span>
+      </summary>
+      <p class="ugw-m-faq-a">{item.a}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .ugw-m-faq { display: flex; flex-direction: column; gap: 10px; }
+  .ugw-m-faq-item {
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 16px;
+    padding: 4px 16px;
+  }
+  .ugw-m-faq-q {
+    list-style: none;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0B1B3F;
+    cursor: pointer;
+  }
+  .ugw-m-faq-q::-webkit-details-marker { display: none; }
+  .ugw-m-faq-icon {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 980px;
+    background: #EFF6FF;
+    color: #2563EB;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+  }
+  .ugw-m-faq-item[open] .ugw-m-faq-icon { transform: rotate(45deg); }
+  .ugw-m-faq-a {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #475569;
+    padding: 0 0 16px;
+  }
+</style>
