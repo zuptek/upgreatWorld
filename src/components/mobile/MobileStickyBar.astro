@@ -1,29 +1,9 @@
 ---
-// Mobile-only sticky thumb-zone CTA bar with dual-number call picker, WhatsApp/Contact, and Brief conversion
+// Mobile-only sticky thumb-zone CTA bar: WhatsApp + Brief conversion (no phone numbers on the home page)
 ---
 <div class="ugw-mobile-only ugw-m-sticky-wrap" role="region" aria-label="Quick campaign actions">
-  <div id="ugw-m-call-sheet" class="ugw-m-call-sheet" hidden>
-    <a href="tel:+919891296555" class="ugw-m-call-opt">
-      <span class="ugw-m-call-city">Gurugram HQ</span>
-      <span class="ugw-m-call-num">+91 98912 96555</span>
-    </a>
-    <a href="tel:+919355666604" class="ugw-m-call-opt">
-      <span class="ugw-m-call-city">Mumbai Office</span>
-      <span class="ugw-m-call-num">+91 93556 66604</span>
-    </a>
-  </div>
-
   <div class="ugw-m-sticky-bar">
-    <button
-      type="button"
-      class="ugw-m-bar-btn ugw-m-bar-btn--ghost"
-      aria-expanded="false"
-      aria-controls="ugw-m-call-sheet"
-      data-call-toggle
-    >
-      Call Us
-    </button>
-    <a href="/contact" class="ugw-m-bar-btn ugw-m-bar-btn--ghost">
+    <a href="https://wa.me/919891296555?text=Hi%20UpGreat%20World%2C%20I%20would%20like%20to%20discuss%20a%20campaign." target="_blank" rel="noopener noreferrer" class="ugw-m-bar-btn ugw-m-bar-btn--wa">
       WhatsApp
     </a>
     <a href="/build-my-campaign" class="ugw-m-bar-btn ugw-m-bar-btn--cta">
@@ -31,31 +11,6 @@
     </a>
   </div>
 </div>
-
-<script is:inline>
-  (function () {
-    var btn = document.querySelector('[data-call-toggle]');
-    var sheet = document.getElementById('ugw-m-call-sheet');
-    if (!btn || !sheet) return;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = sheet.hasAttribute('hidden');
-      if (open) {
-        sheet.removeAttribute('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-      } else {
-        sheet.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.ugw-m-sticky-wrap') && !sheet.hasAttribute('hidden')) {
-        sheet.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  })();
-</script>
 
 <style>
   .ugw-m-sticky-wrap {
@@ -65,33 +20,6 @@
     bottom: 0;
     z-index: 45;
   }
-  .ugw-m-call-sheet {
-    margin: 0 12px 8px;
-    background: #FFFFFF;
-    border: 1px solid #E5EAF2;
-    border-radius: 16px;
-    box-shadow: 0 20px 48px -14px rgba(11, 27, 63, 0.28);
-    padding: 8px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .ugw-m-call-sheet[hidden] { display: none; }
-  .ugw-m-call-opt {
-    min-height: 48px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: #F5F8FC;
-    border: 1px solid #E5EAF2;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-decoration: none;
-  }
-  .ugw-m-call-opt:hover { text-decoration: none; border-color: #2563EB; }
-  .ugw-m-call-city { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #2563EB; }
-  .ugw-m-call-num { font-size: 13.5px; font-weight: 700; color: #0B1B3F; white-space: nowrap; }
-
   .ugw-m-sticky-bar {
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: saturate(180%) blur(16px);
@@ -100,7 +28,7 @@
     box-shadow: 0 -10px 30px -12px rgba(11, 27, 63, 0.18);
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     display: grid;
-    grid-template-columns: 1fr 1fr 1.35fr;
+    grid-template-columns: 1fr 1.35fr;
     gap: 8px;
   }
   .ugw-m-bar-btn {
@@ -117,10 +45,10 @@
     cursor: pointer;
   }
   .ugw-m-bar-btn:hover { text-decoration: none; }
-  .ugw-m-bar-btn--ghost {
-    background: #F5F8FC;
-    color: #0B1B3F;
-    border: 1px solid #E5EAF2;
+  .ugw-m-bar-btn--wa {
+    background: #16A34A;
+    color: #FFFFFF;
+    border: 0;
   }
   .ugw-m-bar-btn--cta {
     background: #2563EB;
