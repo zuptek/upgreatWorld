@@ -1,0 +1,160 @@
+[
+  {
+    "id": "pepsico",
+    "name": "PepsiCo",
+    "logo": "/assets/brand-logos/pepsico.svg",
+    "website": "https://www.pepsicoindia.co.in"
+  },
+  {
+    "id": "pwc",
+    "name": "PWC",
+    "logo": "/assets/brand-logos/pwc.svg",
+    "website": "https://www.pwc.in"
+  },
+  {
+    "id": "apollo-hospital",
+    "name": "Apollo Hospital",
+    "logo": "/assets/brand-logos/apollo-hospital.ico",
+    "website": "https://www.apollohospitals.com"
+  },
+  {
+    "id": "blinkit",
+    "name": "Blinkit",
+    "logo": "/assets/brand-logos/blinkit.png",
+    "website": "https://blinkit.com"
+  },
+  {
+    "id": "my-tvs",
+    "name": "My TVS",
+    "logo": "/assets/brand-logos/my-tvs.jpg",
+    "website": "https://mytvs.com"
+  },
+  {
+    "id": "rustomjee-real-estate",
+    "name": "Rustomjee Real Estate",
+    "logo": "/assets/brand-logos/rustomjee-real-estate.png",
+    "website": "https://www.rustomjee.com"
+  },
+  {
+    "id": "aquafina-water",
+    "name": "Aquafina Water",
+    "logo": "/assets/brand-logos/aquafina.svg",
+    "website": "https://aquafina.com"
+  },
+  {
+    "id": "dr-morepen",
+    "name": "Dr morepen",
+    "logo": "/assets/brand-logos/dr-morepen.png",
+    "website": "https://drmorepen.com"
+  },
+  {
+    "id": "magic-pin",
+    "name": "Magic pin",
+    "logo": "/assets/brand-logos/magicpin.png",
+    "website": "https://magicpin.in"
+  },
+  {
+    "id": "dr-morepen-pharmacy",
+    "name": "Dr morepen pharmacy",
+    "logo": "/assets/brand-logos/dr-morepen-pharmacy.png",
+    "website": "https://drmorepen.com"
+  },
+  {
+    "id": "maccaron-k-beauty",
+    "name": "Maccaron K beauty",
+    "logo": "/assets/brand-logos/maccaron-k-beauty.png",
+    "website": "https://maccaron.in"
+  },
+  {
+    "id": "orange-health-lab",
+    "name": "Orange Health Lab",
+    "logo": "/assets/brand-logos/orange-health-lab.webp",
+    "website": "https://orangehealth.in"
+  },
+  {
+    "id": "wellcore",
+    "name": "Wellcore",
+    "logo": "/assets/brand-logos/wellcore.png",
+    "website": "https://wellversed.in"
+  },
+  {
+    "id": "wellversed",
+    "name": "Wellversed",
+    "logo": "/assets/brand-logos/wellversed.png",
+    "website": "https://wellversed.in"
+  },
+  {
+    "id": "good-bug-protein",
+    "name": "Good bug protein",
+    "logo": null,
+    "website": "https://goodbug.in",
+    "note": "Logo not available - site uses base64 placeholder icons only"
+  },
+  {
+    "id": "loans-jagat",
+    "name": "Loans Jagat",
+    "logo": "/assets/brand-logos/loans-jagat.ico",
+    "website": "https://loansjagat.com"
+  },
+  {
+    "id": "augusta-reality",
+    "name": "Augusta reality",
+    "logo": "/assets/brand-logos/augusta-reality.png",
+    "website": "https://augustarealty.in"
+  },
+  {
+    "id": "sanjeev-homes",
+    "name": "Sanjeev Homes",
+    "logo": "/assets/brand-logos/sanjeev-homes.png",
+    "website": "https://sanjeevrealty.com"
+  },
+  {
+    "id": "avi-renewable-energy",
+    "name": "AVI Renewable energy",
+    "logo": "/assets/brand-logos/avi-renewable-energy.svg",
+    "website": "https://avigreen.in"
+  },
+  {
+    "id": "mill-it-fmcg",
+    "name": "Mill-it FMCG",
+    "logo": null,
+    "website": "https://millit.in",
+    "note": "Logo not available - site uses GoDaddy placeholder only"
+  },
+  {
+    "id": "hpk-food",
+    "name": "HPK food",
+    "logo": "/assets/brand-logos/hpk-food.png",
+    "website": "https://hpkfoods.com"
+  },
+  {
+    "id": "foodify",
+    "name": "Foodify",
+    "logo": "/assets/brand-logos/foodify.png",
+    "website": "https://foodify.in"
+  },
+  {
+    "id": "bistro",
+    "name": "Bistro",
+    "logo": "/assets/brand-logos/bistro.png",
+    "website": "https://bistro.blinkit.com"
+  },
+  {
+    "id": "paper-perch",
+    "name": "PaperPerch",
+    "logo": "/assets/brand-logos/paper-perch.png",
+    "website": "https://paperperch.com"
+  },
+  {
+    "id": "paper-cut",
+    "name": "Paper cut",
+    "logo": "/assets/brand-logos/paper-cut.png",
+    "website": "http://thepapercut.in"
+  },
+  {
+    "id": "trickleup",
+    "name": "TrickleUp - NGO",
+    "logo": "/assets/brand-logos/trickleup.png",
+    "website": "https://trickleup.org"
+  }
+]

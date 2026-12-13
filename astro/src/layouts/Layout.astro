@@ -1,0 +1,71 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL } from '../data/sitePages';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  breadcrumb?: Array<{ text: string; href?: string }>;
+  active?: string;
+}
+
+const { title, breadcrumb, active = '' } = Astro.props;
+const cleanPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonicalUrl = `${SITE_URL}${cleanPath}`;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="ugw-wrapper">
+      <Header active={active} />
+
+      {breadcrumb && breadcrumb.length > 0 && (
+        <div class="ugw-breadcrumb">
+          {breadcrumb.map((item, i) => {
+            const isLast = i === breadcrumb.length - 1;
+            return (
+              <>
+                {item.href ? (
+                  <a href={item.href}>{item.text}</a>
+                ) : (
+                  <span class="current">{item.text}</span>
+                )}
+                {!isLast && <span class="sep">&#8250;</span>}
+              </>
+            );
+          })}
+        </div>
+      )}
+
+      <slot />
+
+      <Footer />
+    </div>
+
+    <script is:inline>{`
+      document.querySelectorAll('div[style*="mask-image"]').forEach(function(row,i){
+        var t=document.createElement('div');t.className='ugw-track';
+        while(row.firstChild){t.appendChild(row.firstChild);}
+        t.innerHTML+=t.innerHTML;row.appendChild(t);row.classList.add('ugw-row');if(i%2)row.classList.add('ugw-rev');
+      });
+    `}</script>
+  </body>
+</html>
+
+<style>
+  .ugw-breadcrumb a { color: #64748B; text-decoration: none; }
+  .ugw-breadcrumb .sep { color: #94A3B8; margin: 0 4px; }
+  .ugw-breadcrumb .current { color: #0B1B3F; }
+</style>

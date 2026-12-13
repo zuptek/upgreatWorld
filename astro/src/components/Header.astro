@@ -1,0 +1,488 @@
+---
+import { getPagesByCategories } from '../data/sitePages';
+
+interface Props {
+  active?: string;
+}
+const { active = '' } = Astro.props;
+
+const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => {
+  const normalizedHref = href === '/' ? '/' : href.replace(/\/+$/, '');
+  return rawPath === normalizedHref;
+};
+
+const solutionGroups = [
+  { heading: 'ATL · Mass Reach', items: getPagesByCategories(['ATL']) },
+  { heading: 'BTL · Activations', items: getPagesByCategories(['BTL']) },
+  { heading: 'Merchandising', items: getPagesByCategories(['Merchandising']) },
+  { heading: 'TTL · Integrated', items: getPagesByCategories(['TTL']) },
+];
+
+const resourceItems = [
+  ...getPagesByCategories(['Resources']),
+  {
+    slug: 'sitemap',
+    href: '/sitemap.html',
+    label: 'HTML Sitemap',
+    description: 'Complete directory of all 25 UpGreat World pages.',
+  },
+];
+
+const mobileGroups = [
+  { heading: 'Overview & Explore', items: [...getPagesByCategories(['Core']), ...getPagesByCategories(['Explore'])] },
+  ...solutionGroups,
+  { heading: 'Resources', items: resourceItems },
+  { heading: 'Company', items: getPagesByCategories(['Company']) },
+];
+
+const isSolutionsActive =
+  active === 'services' ||
+  isCurrent('/services') ||
+  solutionGroups.some((g) => g.items.some((item) => isCurrent(item.href)));
+
+const isResourcesActive = resourceItems.some((item) => isCurrent(item.href));
+---
+<div class="ugw-sticky">
+  <div class="ugw-top-notice">
+    Free media plan in one business day &middot; Proof on every site &middot;
+    <a href="/build-my-campaign">Send your brief &rarr;</a>
+  </div>
+  <header class="ugw-header">
+    <div class="ugw-header-inner">
+      <a href="/" class="ugw-logo">
+        UpGreat <span style="color: #2563EB">World</span>
+      </a>
+
+      <nav class="ugw-nav" aria-label="Primary navigation">
+        <a href="/" class={isCurrent('/') ? 'is-active' : undefined}>Home</a>
+
+        <div class="ugw-dropdown">
+          <div class="ugw-dropdown-head">
+            <a
+              href="/services"
+              class:list={['ugw-dropdown-link', { 'is-active': isSolutionsActive }]}
+            >
+              Solutions
+            </a>
+            <button
+              type="button"
+              class="ugw-dropdown-toggle"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-label="Toggle Solutions menu"
+            >
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="ugw-mega-panel" role="region" aria-label="All 15 Solutions">
+            <div class="ugw-mega-top">
+              <div>
+                <span class="ugw-mega-kicker">ALL 15 SOLUTIONS</span>
+                <p class="ugw-mega-sub">ATL, BTL, merchandising and TTL planned under one roof.</p>
+              </div>
+              <a href="/services" class="ugw-mega-all">View all 15 solutions &rarr;</a>
+            </div>
+            <div class="ugw-mega-grid">
+              {solutionGroups.map((group) => (
+                <div class="ugw-mega-col">
+                  <p class="ugw-mega-heading">{group.heading}</p>
+                  <ul class="ugw-mega-list">
+                    {group.items.map((item) => (
+                      <li>
+                        <a
+                          href={item.href}
+                          class={isCurrent(item.href) ? 'is-active' : undefined}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="/industries"
+          class={active === 'industries' || isCurrent('/industries') ? 'is-active' : undefined}
+        >
+          Industries
+        </a>
+        <a href="/work" class={isCurrent('/work') ? 'is-active' : undefined}>Work &amp; Proof</a>
+        <a
+          href="/cities"
+          class={active === 'cities' || isCurrent('/cities') ? 'is-active' : undefined}
+        >
+          Cities
+        </a>
+
+        <div class="ugw-dropdown ugw-dropdown-compact">
+          <div class="ugw-dropdown-head">
+            <button
+              type="button"
+              class:list={['ugw-dropdown-trigger', { 'is-active': isResourcesActive }]}
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              Resources
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="ugw-dropdown-panel" role="region" aria-label="Resources">
+            {resourceItems.map((item) => (
+              <a
+                href={item.href}
+                class:list={['ugw-panel-item', { 'is-active': isCurrent(item.href) }]}
+              >
+                <span class="ugw-panel-title">{item.label}</span>
+                <span class="ugw-panel-desc">{item.description}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <a
+          href="/about"
+          class={active === 'about' || isCurrent('/about') ? 'is-active' : undefined}
+        >
+          About
+        </a>
+        <a
+          href="/contact"
+          class={active === 'contact' || isCurrent('/contact') ? 'is-active' : undefined}
+        >
+          Contact
+        </a>
+      </nav>
+
+      <div class="ugw-header-actions">
+        <a href="/build-my-campaign" class="ugw-cta">Build My Campaign &rarr;</a>
+        <button
+          type="button"
+          class="ugw-mobile-btn"
+          aria-expanded="false"
+          aria-controls="ugw-mobile-drawer"
+          aria-label="Open full site navigation"
+        >
+          <span class="ugw-burger" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="ugw-mobile-drawer" class="ugw-mobile-drawer" hidden>
+      <div class="ugw-mobile-inner">
+        {mobileGroups.map((group) => (
+          <div class="ugw-mobile-group">
+            <p class="ugw-mobile-heading">{group.heading}</p>
+            <div class="ugw-mobile-links">
+              {group.items.map((item) => (
+                <a
+                  href={item.href}
+                  class={isCurrent(item.href) ? 'is-active' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+</div>
+
+<script is:inline>
+  (function () {
+    var dropdowns = document.querySelectorAll('.ugw-dropdown');
+    function closeAll(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd !== except) {
+          dd.classList.remove('is-open');
+          var btn = dd.querySelector('button[aria-expanded]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector('button[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var next = !dd.classList.contains('is-open');
+        closeAll(dd);
+        dd.classList.toggle('is-open', next);
+        btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.ugw-dropdown')) closeAll(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAll(null);
+        if (drawer && !drawer.hasAttribute('hidden')) {
+          drawer.setAttribute('hidden', '');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    var mobileBtn = document.querySelector('.ugw-mobile-btn');
+    var drawer = document.getElementById('ugw-mobile-drawer');
+    if (mobileBtn && drawer) {
+      mobileBtn.addEventListener('click', function () {
+        var isHidden = drawer.hasAttribute('hidden');
+        if (isHidden) {
+          drawer.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script>
+
+<style is:global>
+  .ugw-sticky { position: sticky; top: 0; z-index: 50; }
+  .ugw-top-notice { background: #0B1B3F; color: #DBEAFE; font-size: 14px; text-align: center; padding: 10px 16px; }
+  .ugw-top-notice a { color: #FFFFFF; font-weight: 600; }
+  .ugw-header { position: relative; background: rgba(255, 255, 255, 0.88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid #E5EAF2; }
+  .ugw-header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; min-height: 64px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .ugw-logo { color: #0B1B3F; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; text-decoration: none; white-space: nowrap; }
+  .ugw-nav { display: flex; align-items: center; gap: 20px; font-size: 14.5px; }
+  .ugw-nav > a,
+  .ugw-dropdown-link,
+  .ugw-dropdown-trigger { color: #334155; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .ugw-nav a:hover,
+  .ugw-dropdown-trigger:hover { color: #2563EB; text-decoration: none; }
+  .ugw-nav a.is-active,
+  .ugw-dropdown-trigger.is-active { color: #2563EB; font-weight: 600; }
+
+  .ugw-dropdown { position: static; }
+  .ugw-dropdown-compact { position: relative; }
+  .ugw-dropdown-head { display: inline-flex; align-items: center; gap: 4px; }
+  .ugw-dropdown-toggle,
+  .ugw-dropdown-trigger {
+    background: none;
+    border: 0;
+    padding: 6px 2px;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #334155;
+  }
+  .ugw-dropdown-toggle svg,
+  .ugw-dropdown-trigger svg { transition: transform 0.18s ease; }
+  .ugw-dropdown:hover .ugw-dropdown-toggle svg,
+  .ugw-dropdown.is-open .ugw-dropdown-toggle svg,
+  .ugw-dropdown:hover .ugw-dropdown-trigger svg,
+  .ugw-dropdown.is-open .ugw-dropdown-trigger svg { transform: rotate(180deg); }
+
+  .ugw-mega-panel {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    width: min(1152px, calc(100vw - 32px));
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 20px;
+    box-shadow: 0 32px 64px -24px rgba(11, 27, 63, 0.28);
+    padding: 24px 28px 28px;
+    z-index: 60;
+  }
+  .ugw-dropdown-panel {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    width: 310px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 16px;
+    box-shadow: 0 24px 48px -20px rgba(11, 27, 63, 0.24);
+    padding: 10px;
+    z-index: 60;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ugw-dropdown:hover .ugw-mega-panel,
+  .ugw-dropdown:focus-within .ugw-mega-panel,
+  .ugw-dropdown.is-open .ugw-mega-panel { display: block; }
+  .ugw-dropdown-compact:hover .ugw-dropdown-panel,
+  .ugw-dropdown-compact:focus-within .ugw-dropdown-panel,
+  .ugw-dropdown-compact.is-open .ugw-dropdown-panel { display: flex; }
+
+  .ugw-mega-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #E5EAF2;
+  }
+  .ugw-mega-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #2563EB; display: block; }
+  .ugw-mega-sub { font-size: 14px; color: #475569; margin-top: 2px; }
+  .ugw-mega-all {
+    background: #EFF6FF;
+    color: #1E40AF;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 980px;
+    white-space: nowrap;
+  }
+  .ugw-mega-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .ugw-mega-heading {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #64748B;
+    margin-bottom: 10px;
+  }
+  .ugw-mega-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ugw-mega-list a {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #0B1B3F;
+    padding: 4px 8px;
+    margin-left: -8px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .ugw-mega-list a:hover,
+  .ugw-mega-list a.is-active {
+    background: #EFF6FF;
+    color: #2563EB;
+    text-decoration: none;
+  }
+
+  .ugw-panel-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .ugw-panel-item:hover,
+  .ugw-panel-item.is-active { background: #EFF6FF; text-decoration: none; }
+  .ugw-panel-title { font-size: 14.5px; font-weight: 600; color: #0B1B3F; }
+  .ugw-panel-item.is-active .ugw-panel-title,
+  .ugw-panel-item:hover .ugw-panel-title { color: #2563EB; }
+  .ugw-panel-desc { font-size: 12.5px; line-height: 1.4; color: #64748B; }
+
+  .ugw-header-actions { display: flex; align-items: center; gap: 10px; }
+  .ugw-cta { background: #2563EB; color: #FFFFFF; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 10px; text-decoration: none; white-space: nowrap; }
+  .ugw-cta:hover { text-decoration: none; background: #1D4ED8; }
+
+  .ugw-mobile-btn {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: #0B1B3F;
+    border: 1px solid #E5EAF2;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ugw-burger {
+    width: 16px;
+    height: 2px;
+    background: #0B1B3F;
+    position: relative;
+    display: inline-block;
+  }
+  .ugw-burger::before,
+  .ugw-burger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 16px;
+    height: 2px;
+    background: #0B1B3F;
+  }
+  .ugw-burger::before { top: -5px; }
+  .ugw-burger::after { top: 5px; }
+
+  .ugw-mobile-drawer {
+    background: #FFFFFF;
+    border-top: 1px solid #E5EAF2;
+    max-height: calc(100vh - 108px);
+    overflow-y: auto;
+  }
+  .ugw-mobile-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .ugw-mobile-heading {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #2563EB;
+    margin-bottom: 8px;
+  }
+  .ugw-mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ugw-mobile-links a {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #0B1B3F;
+    padding: 4px 0;
+  }
+  .ugw-mobile-links a.is-active {
+    color: #2563EB;
+    font-weight: 600;
+  }
+
+  @media (max-width: 1024px) {
+    .ugw-nav { display: none !important; }
+    .ugw-mobile-btn { display: inline-flex; }
+  }
+  @media (max-width: 560px) {
+    .ugw-cta { display: none; }
+  }
+</style>

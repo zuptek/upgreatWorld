@@ -1,0 +1,182 @@
+/* Shared base styles (extracted from every HTML page) */
+body {
+  margin: 0;
+  background: #FFFFFF;
+}
+h1, h2, h3, p {
+  margin: 0;
+}
+a {
+  color: #2563EB;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+html {
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
+}
+.ugw-track {
+  display: flex;
+  gap: inherit;
+  width: max-content;
+  animation: ugw-scroll 45s linear infinite;
+}
+.ugw-rev .ugw-track {
+  animation-direction: reverse;
+}
+.ugw-row:hover .ugw-track {
+  animation-play-state: paused;
+}
+@keyframes ugw-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 768px) {
+  h1 { font-size: clamp(34px, 9vw, 48px) !important; letter-spacing: -1px !important; }
+  h2 { font-size: clamp(28px, 7vw, 40px) !important; }
+  [style*="rotateX"] { transform: none !important; }
+  [style*="backdrop-filter"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  [style*="minmax(480px"], [style*="minmax(360px"], [style*="minmax(340px"] { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns: 280px 1fr"] { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .ugw-nav { display: none !important; }
+  .ugw-row.ugw-rev { display: none !important; }
+  [data-picture-slot] [style*="position: absolute"] { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ugw-track { animation: none; }
+}
+
+/* Structural shell classes */
+.ugw-wrapper {
+  font-family: "Inter", -apple-system, sans-serif;
+  color: #0B1B3F;
+  background: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+.ugw-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.ugw-top-notice {
+  background: #0B1B3F;
+  color: #DBEAFE;
+  font-size: 14px;
+  text-align: center;
+  padding: 10px 16px;
+}
+.ugw-top-notice a {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.ugw-header {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid #E5EAF2;
+}
+.ugw-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ugw-logo {
+  color: #0B1B3F;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.ugw-logo span {
+  color: #2563EB;
+}
+.ugw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  font-size: 15px;
+}
+.ugw-nav a {
+  color: #334155;
+  font-weight: 500;
+}
+.ugw-nav a.is-active {
+  color: #2563EB;
+  font-weight: 600;
+}
+.ugw-cta {
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 10px;
+}
+.ugw-breadcrumb {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  font-size: 14px;
+}
+.ugw-breadcrumb a {
+  color: #64748B;
+}
+.ugw-breadcrumb span.sep {
+  color: #94A3B8;
+}
+.ugw-breadcrumb span.current {
+  color: #0B1B3F;
+}
+.ugw-page-section {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(circle at 12% 18%, #DBEAFE 0%, rgba(219, 234, 254, 0) 36%), radial-gradient(circle at 88% 22%, #E0E7FF 0%, rgba(224, 231, 255, 0) 34%);
+}
+.ugw-page-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.ugw-footer {
+  background: #060F26;
+  color: #A5B4CF;
+  font-size: 14px;
+  border-top: 1px solid #1E3363;
+}
+.ugw-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.ugw-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 28px;
+  line-height: 2;
+}
+.ugw-footer h4, .ugw-footer-title {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+.ugw-footer a {
+  color: #A5B4CF;
+}
